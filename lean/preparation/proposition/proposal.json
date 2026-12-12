@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S$ be a commutative periodic semigroup and $R$ a commutative ring with identity.",
+      "id": "domains",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (S : Type) [AddCommSemigroup S], WangConjecture326.Periodic S →\n    ∀ (R : Type) [CommRing R],\n      WangConjecture326.algebraicD S R < ⊤ → WangConjecture326.nongroupSup S < ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Periodicity means that each positive cyclic subsemigroup $\\langle a\\rangle=\\{ma:m\\ge 1\\}$ is finite. When $\\langle a\\rangle$ is a group, its identity belongs to $\\langle a\\rangle$.",
+      "id": "positive-cyclic-and-group",
+      "lean_fragment": "def WangConjecture326.cyclic {S : Type*} [AddSemigroup S] (a : S) : AddSubsemigroup S :=\n  AddSubsemigroup.closure {a}\n\n/-- Every individual positive cyclic subsemigroup is finite. -/\ndef WangConjecture326.Periodic (S : Type*) [AddSemigroup S] : Prop :=\n  ∀ a : S, (WangConjecture326.cyclic a : Set S).Finite\n\n/-- Idempotency in the actual positive cyclic subsemigroup. -/\ndef WangConjecture326.IsCyclicIdempotent {S : Type*} [AddSemigroup S] (a e : S) : Prop :=\n  e ∈ WangConjecture326.cyclic a ∧ e + e = e\n\n/-- Choice of the cyclic idempotent; the fallback is unused for periodic S. -/\nnoncomputable def WangConjecture326.cyclicIdempotent {S : Type*} [AddSemigroup S] (a : S) : S := by\n  classical\n  exact if h : ∃ e, WangConjecture326.IsCyclicIdempotent a e then h.choose else a\n\n/-- A group identity may be any element of the positive cyclic subsemigroup. -/\ndef WangConjecture326.CyclicIsGroup {S : Type*} [AddSemigroup S] (a : S) : Prop :=\n  ∃ e ∈ WangConjecture326.cyclic a, (∀ x ∈ WangConjecture326.cyclic a, e + x = x) ∧\n    ∀ x ∈ WangConjecture326.cyclic a, ∃ y ∈ WangConjecture326.cyclic a, x + y = e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $e(s)$ be the unique idempotent of $\\langle s\\rangle$.",
+      "id": "cyclic-idempotent",
+      "lean_fragment": "def WangConjecture326.IsCyclicIdempotent {S : Type*} [AddSemigroup S] (a e : S) : Prop :=\n  e ∈ WangConjecture326.cyclic a ∧ e + e = e\n\n/-- Choice of the cyclic idempotent; the fallback is unused for periodic S. -/\nnoncomputable def WangConjecture326.cyclicIdempotent {S : Type*} [AddSemigroup S] (a : S) : S := by\n  classical\n  exact if h : ∃ e, WangConjecture326.IsCyclicIdempotent a e then h.choose else a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The constant $d(S,R)$ is the supremum of finite lengths $\\ell$ for which some sequence $s_1,\\ldots,s_\\ell$ in $S$ satisfies\n\n$$\n\\prod_{i=1}^{\\ell}\\bigl(X^{s_i}-c_i X^{e(s_i)}\\bigr)\\ne 0\\quad\\text{in } R[X;S]\n$$\n\nfor every choice of nonzero coefficients $c_1,\\ldots,c_\\ell\\in R$. Here $R[X;S]$ is the ordinary semigroup algebra with convolution.",
+      "id": "ordinary-algebra-and-finite-lengths",
+      "lean_fragment": "def WangConjecture326.factor {S R : Type*} [AddCommSemigroup S] [CommRing R] (a : S) (c : R) :\n    AddMonoidAlgebra R S :=\n  AddMonoidAlgebra.single a 1 - AddMonoidAlgebra.single (WangConjecture326.cyclicIdempotent a) c\n\n/-- Nonempty products require no unit in the semigroup algebra.\nLength zero contributes only zero to the length supremum. -/\nnoncomputable def WangConjecture326.factorProduct {S R : Type*} [AddCommSemigroup S] [CommRing R] :\n    List S → (ℕ → R) → AddMonoidAlgebra R S\n  | [], _ => 0\n  | a :: l, c => (l.zipIdx).foldl\n      (fun p xi => p * WangConjecture326.factor xi.1 (c (xi.2 + 1))) (WangConjecture326.factor a (c 0))\n\n/-- Each occupied position has its own independently quantified nonzero coefficient. -/\ndef WangConjecture326.GoodSequence {S R : Type*} [AddCommSemigroup S] [CommRing R] (l : List S) : Prop :=\n  ∀ c : ℕ → R, (∀ i, i < l.length → c i ≠ 0) → WangConjecture326.factorProduct l c ≠ 0\n\n/-- Supremum of all finite admissible lengths; top means unbounded finite lengths. -/\nnoncomputable def WangConjecture326.algebraicD (S R : Type*) [AddCommSemigroup S] [CommRing R] : ℕ∞ :=\n  ⨆ (l : List S) (_ : WangConjecture326.GoodSequence (R := R) l),\n    (l.length : ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Green’s congruence identifies $a,b\\in S$ when their principal ideals $(a)=\\{a\\}\\cup\\{a+c:c\\in S\\}$ and $(b)$ are equal.",
+      "id": "green-quotient",
+      "lean_fragment": "def WangConjecture326.principalIdeal {S : Type*} [AddSemigroup S] (a : S) : Set S :=\n  {x | x = a ∨ ∃ c, x = a + c}\n\n/-- The actual Green relation in a commutative semigroup. -/\ndef WangConjecture326.greenCon (S : Type*) [AddCommSemigroup S] : AddCon S where\n  r a b := WangConjecture326.principalIdeal a = WangConjecture326.principalIdeal b\n  iseqv := ⟨fun _ => rfl, Eq.symm, Eq.trans⟩\n  add' := by\n    intro a b c d hab hcd\n    have move {a b c : S} (h : WangConjecture326.principalIdeal a = WangConjecture326.principalIdeal b) :\n        WangConjecture326.principalIdeal (a+c) = WangConjecture326.principalIdeal (b+c) := by\n      have step {a b : S} (h : a ∈ WangConjecture326.principalIdeal b) :\n          WangConjecture326.principalIdeal (a+c) ⊆ WangConjecture326.principalIdeal (b+c) := by\n        rcases h with rfl | ⟨z, rfl⟩\n        · exact Set.Subset.rfl\n        · rintro x (rfl | ⟨w, rfl⟩)\n          · exact Or.inr ⟨z, by ac_rfl⟩\n          · exact Or.inr ⟨z+w, by ac_rfl⟩\n      apply Set.Subset.antisymm\n      · apply step\n        rw [← h]\n        exact Or.inl rfl\n      · apply step\n        rw [h]\n        exact Or.inl rfl\n    exact (move hab).trans (by simpa [add_comm] using move (c := b) hcd)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The relative Davenport constant $D_{\\bar a}(S/\\mathcal H)$ is the supremum of lengths of sequences in $S/\\mathcal H$ with sum $\\bar a$ and with no proper subsequence of the same sum. The empty subsequence sums to the identity when one exists.",
+      "id": "relative-irreducibility",
+      "lean_fragment": "def WangConjecture326.SequenceSum {S : Type*} [AddSemigroup S] : List S → S → Prop\n  | [], a => ∀ x : S, a + x = x ∧ x + a = x\n  | x :: l, a => l.foldl (· + ·) x = a\n\n/-- No proper subsequence, including the empty one, has the same sum. -/\ndef WangConjecture326.IrreducibleAt {S : Type*} [AddSemigroup S] (l : List S) (a : S) : Prop :=\n  WangConjecture326.SequenceSum l a ∧ ∀ u, u.Sublist l → u.length < l.length → ¬ WangConjecture326.SequenceSum u a\n\n/-- Relative Davenport length for sequences with a prescribed sum. -/\nnoncomputable def WangConjecture326.relativeD {S : Type*} [AddSemigroup S] (a : S) : ℕ∞ :=\n  ⨆ (l : List S) (_ : WangConjecture326.IrreducibleAt l a), (l.length : ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nd(S,R)<\\infty \\quad\\Longrightarrow\\quad \\sup\\bigl\\{D_{\\bar a}(S/\\mathcal H) : a\\in S,\\ \\langle a\\rangle\\text{ is not a group}\\bigr\\}<\\infty.\n$$",
+      "id": "uniform-implication",
+      "lean_fragment": "def WangConjecture326.nongroupSup (S : Type*) [AddCommSemigroup S] : ℕ∞ :=\n  ⨆ (a : S) (_ : ¬ WangConjecture326.CyclicIsGroup a),\n    WangConjecture326.relativeD ((WangConjecture326.greenCon S).toQuotient a)\n\n/-- The complete universal implication of arXiv:2509.18724v1 Conjecture 3.26. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) [AddCommSemigroup S], WangConjecture326.Periodic S →\n    ∀ (R : Type) [CommRing R],\n      WangConjecture326.algebraicD S R < ⊤ → WangConjecture326.nongroupSup S < ⊤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2b48c8913678bc5c572ffe37cd74f661b666fcaa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the full implication for a commutative periodic semigroup and a commutative ring with identity. It uses ordinary semigroup convolution and tests each selected quotient image at its prescribed sum.",
+      "credit": "Guoqing Wang posed the conjecture in his 2025 preprint. The cited Trureturing result refutes it using one infinite commutative periodic monoid with rational coefficients.",
+      "motivation": "Wang’s preceding theorem uses a uniform bound on the relative Davenport constants at selected Green quotient elements. The conjecture asks whether finiteness of the algebraic Davenport constant forces that bound.",
+      "statement": "Let $S$ be a commutative periodic semigroup and $R$ a commutative ring with identity. Write $\\bar a$ for the image of $a$ in the quotient $S/\\mathcal H$ by Green’s congruence. Does the following implication hold?\n\n$$\nd(S,R)<\\infty \\quad\\Longrightarrow\\quad \\sup\\bigl\\{D_{\\bar a}(S/\\mathcal H) : a\\in S,\\ \\langle a\\rangle\\text{ is not a group}\\bigr\\}<\\infty.\n$$",
+      "title": "Wang’s Conjecture 3.26 on bounded relative Davenport constants in periodic semigroups"
+    },
+    "zh": {
+      "contribution": "Lean 题面表达交换周期半群与含幺交换环上的完整蕴含，采用普通半群卷积，并按指定的和计算合条件的 Green 商元素的相对达文波特常数。",
+      "credit": "Guoqing Wang在二零二五年的预印本中提出这条猜想。所引 Trureturing 结果以一个取有理数系数的无限交换周期幺半群否证该猜想。",
+      "motivation": "Guoqing Wang在前一定理中假设指定的 Green 商元素的相对达文波特常数一致有界。该猜想问代数达文波特常数的有限性能否推出这个一致上界。",
+      "statement": "设 $S$ 为交换周期半群，$R$ 为含幺交换环。记 $\\bar a$ 为 $a$ 在 Green 同余商 $S/\\mathcal H$ 中的像。下列蕴含式是否成立？\n\n$$\nd(S,R)<\\infty \\quad\\Longrightarrow\\quad \\sup\\bigl\\{D_{\\bar a}(S/\\mathcal H) : a\\in S,\\ \\langle a\\rangle\\text{ 不是群}\\bigr\\}<\\infty.\n$$",
+      "title": "Wang 关于周期半群的相对达文波特常数一致有界性的猜想 3.26"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-075738-F845-WangConjecture326RelativeDavenportBound",
+  "review_scope": {
+    "boundary_cases": "Positive cyclic generation starts at the first multiple. Length zero leaves the algebraic supremum unchanged. The empty subsequence sums only to an existing identity. An empty filtered supremum gives zero.",
+    "correspondence": {
+      "conclusion": "The relative Davenport constants of the Green quotient images of original elements generating nongroup positive cyclic subsemigroups have a common finite bound.",
+      "correspondence": "The Lean implication binds these carriers and structures, then compares the extended natural length suprema with top. Quotient images and group membership are evaluated at their respective source objects.",
+      "definitions": "Section Two supplies positive cyclic generation, the cyclic idempotent, Green’s congruence, ordinary convolution and relative irreducibility. Theorem Three dot One supplies the canonical image notation.",
+      "hypotheses": "The semigroup is commutative and periodic and the coefficient ring is commutative with identity. The algebraic Davenport constant for this pair is finite.",
+      "reviewer": "site-review-bKiag0tRRn3cSDTSREnqOn6UJ8OjxQIZ3xXznMiPcNE",
+      "scope": "This is Wang’s complete Conjecture Three dot Twenty Six. Conjecture Five dot Three is separately stated on page twenty-seven and asks for an equality under finite-semigroup and field hypotheses.",
+      "source_statement": "Guoqing Wang’s arXiv first version, Section Three, Conjecture Three dot Twenty Six, printed page twenty-three, states the full implication from algebraic finiteness to a uniform relative bound."
+    },
+    "dependencies": "The frozen target imports four Mathlib modules and defines the relevant predicates and suprema. A separate solution imports the registered Trureturing refutation at the fixed full commit.",
+    "domains": "Both Lean carriers live in Type zero. AddCommSemigroup permits infinite and nonunital semigroups, while CommRing requires identity and allows the trivial coefficient ring.",
+    "nonvacuity": "The antecedent holds in the cited infinite periodic model over the rationals. Its level-one generators give an unbounded family of relative lengths in the same quotient.",
+    "preparer": "site-publication-2b48c8913678bc5c572ffe37cd74f661b666fcaa",
+    "reviewer": "site-review-bKiag0tRRn3cSDTSREnqOn6UJ8OjxQIZ3xXznMiPcNE",
+    "source_sha256": "a643b719c03e2bf23649055414e846b94f0d1a29c0869215e701cee1d35e2fc8",
+    "target_digest": "2d00c4f1b83835e8660bdd40027e113b68129fea197c3483b89337fbdc246d1f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Guoqing Wang"
+    ],
+    "locator": "arXiv:2509.18724v1, §3, Conjecture 3.26, p. 23. The definitions occur in §2, pp. 4–5 and 7–9. The canonical-image notation is in Theorem 3.1, p. 10.",
+    "path": "README.md",
+    "prior_credit": "Guoqing Wang posed Conjecture 3.26 in the 2025 preprint. His Theorem 3.25 takes the relative bound as a hypothesis. TrureTuring’s cited Lean theorem refutes the conjecture using one infinite commutative periodic monoid over the rationals.",
+    "revision": "2b48c8913678bc5c572ffe37cd74f661b666fcaa",
+    "sha256": "a643b719c03e2bf23649055414e846b94f0d1a29c0869215e701cee1d35e2fc8"
+  },
+  "source_digest": "a643b719c03e2bf23649055414e846b94f0d1a29c0869215e701cee1d35e2fc8",
+  "sources": {
+    "README.md": {
+      "sha256": "a643b719c03e2bf23649055414e846b94f0d1a29c0869215e701cee1d35e2fc8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MonoidAlgebra.Defs\nimport Mathlib.GroupTheory.Congruence.Defs\nimport Mathlib.Data.ENat.Lattice\nimport Mathlib.Algebra.Group.Subsemigroup.Basic\n\n-- SPDX-License-Identifier: Apache-2.0\n-- Definitions adapted from TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22.\n-- https://github.com/the-omega-institute/trureturing/blob/837f9c718ae0607cf45876459311ba4677717d22/D5/S0/Certificates/Algebra/WangConjecture326Refutation.lean\n-- https://github.com/the-omega-institute/trureturing/blob/837f9c718ae0607cf45876459311ba4677717d22/LICENSE\n\n/-- Positive cyclic generation does not adjoin a zeroth multiple. -/\ndef WangConjecture326.cyclic {S : Type*} [AddSemigroup S] (a : S) : AddSubsemigroup S :=\n  AddSubsemigroup.closure {a}\n\n/-- Every individual positive cyclic subsemigroup is finite. -/\ndef WangConjecture326.Periodic (S : Type*) [AddSemigroup S] : Prop :=\n  ∀ a : S, (WangConjecture326.cyclic a : Set S).Finite\n\n/-- Idempotency in the actual positive cyclic subsemigroup. -/\ndef WangConjecture326.IsCyclicIdempotent {S : Type*} [AddSemigroup S] (a e : S) : Prop :=\n  e ∈ WangConjecture326.cyclic a ∧ e + e = e\n\n/-- Choice of the cyclic idempotent; the fallback is unused for periodic S. -/\nnoncomputable def WangConjecture326.cyclicIdempotent {S : Type*} [AddSemigroup S] (a : S) : S := by\n  classical\n  exact if h : ∃ e, WangConjecture326.IsCyclicIdempotent a e then h.choose else a\n\n/-- A group identity may be any element of the positive cyclic subsemigroup. -/\ndef WangConjecture326.CyclicIsGroup {S : Type*} [AddSemigroup S] (a : S) : Prop :=\n  ∃ e ∈ WangConjecture326.cyclic a, (∀ x ∈ WangConjecture326.cyclic a, e + x = x) ∧\n    ∀ x ∈ WangConjecture326.cyclic a, ∃ y ∈ WangConjecture326.cyclic a, x + y = e\n\n/-- A factor in the ordinary semigroup algebra over a commutative unitary ring. -/\nnoncomputable def WangConjecture326.factor {S R : Type*} [AddCommSemigroup S] [CommRing R] (a : S) (c : R) :\n    AddMonoidAlgebra R S :=\n  AddMonoidAlgebra.single a 1 - AddMonoidAlgebra.single (WangConjecture326.cyclicIdempotent a) c\n\n/-- Nonempty products require no unit in the semigroup algebra.\nLength zero contributes only zero to the length supremum. -/\nnoncomputable def WangConjecture326.factorProduct {S R : Type*} [AddCommSemigroup S] [CommRing R] :\n    List S → (ℕ → R) → AddMonoidAlgebra R S\n  | [], _ => 0\n  | a :: l, c => (l.zipIdx).foldl\n      (fun p xi => p * WangConjecture326.factor xi.1 (c (xi.2 + 1))) (WangConjecture326.factor a (c 0))\n\n/-- Each occupied position has its own independently quantified nonzero coefficient. -/\ndef WangConjecture326.GoodSequence {S R : Type*} [AddCommSemigroup S] [CommRing R] (l : List S) : Prop :=\n  ∀ c : ℕ → R, (∀ i, i < l.length → c i ≠ 0) → WangConjecture326.factorProduct l c ≠ 0\n\n/-- Supremum of all finite admissible lengths; top means unbounded finite lengths. -/\nnoncomputable def WangConjecture326.algebraicD (S R : Type*) [AddCommSemigroup S] [CommRing R] : ℕ∞ :=\n  ⨆ (l : List S) (_ : WangConjecture326.GoodSequence (R := R) l),\n    (l.length : ℕ∞)\n\n/-- Principal ideals include their generator even when S has no identity. -/\ndef WangConjecture326.principalIdeal {S : Type*} [AddSemigroup S] (a : S) : Set S :=\n  {x | x = a ∨ ∃ c, x = a + c}\n\n/-- The actual Green relation in a commutative semigroup. -/\ndef WangConjecture326.greenCon (S : Type*) [AddCommSemigroup S] : AddCon S where\n  r a b := WangConjecture326.principalIdeal a = WangConjecture326.principalIdeal b\n  iseqv := ⟨fun _ => rfl, Eq.symm, Eq.trans⟩\n  add' := by\n    intro a b c d hab hcd\n    have move {a b c : S} (h : WangConjecture326.principalIdeal a = WangConjecture326.principalIdeal b) :\n        WangConjecture326.principalIdeal (a+c) = WangConjecture326.principalIdeal (b+c) := by\n      have step {a b : S} (h : a ∈ WangConjecture326.principalIdeal b) :\n          WangConjecture326.principalIdeal (a+c) ⊆ WangConjecture326.principalIdeal (b+c) := by\n        rcases h with rfl | ⟨z, rfl⟩\n        · exact Set.Subset.rfl\n        · rintro x (rfl | ⟨w, rfl⟩)\n          · exact Or.inr ⟨z, by ac_rfl⟩\n          · exact Or.inr ⟨z+w, by ac_rfl⟩\n      apply Set.Subset.antisymm\n      · apply step\n        rw [← h]\n        exact Or.inl rfl\n      · apply step\n        rw [h]\n        exact Or.inl rfl\n    exact (move hab).trans (by simpa [add_comm] using move (c := b) hcd)\n\n/-- The empty sequence sums only to an identity already present in S. -/\ndef WangConjecture326.SequenceSum {S : Type*} [AddSemigroup S] : List S → S → Prop\n  | [], a => ∀ x : S, a + x = x ∧ x + a = x\n  | x :: l, a => l.foldl (· + ·) x = a\n\n/-- No proper subsequence, including the empty one, has the same sum. -/\ndef WangConjecture326.IrreducibleAt {S : Type*} [AddSemigroup S] (l : List S) (a : S) : Prop :=\n  WangConjecture326.SequenceSum l a ∧ ∀ u, u.Sublist l → u.length < l.length → ¬ WangConjecture326.SequenceSum u a\n\n/-- Relative Davenport length for sequences with a prescribed sum. -/\nnoncomputable def WangConjecture326.relativeD {S : Type*} [AddSemigroup S] (a : S) : ℕ∞ :=\n  ⨆ (l : List S) (_ : WangConjecture326.IrreducibleAt l a), (l.length : ℕ∞)\n\n/-- Exactly the source's supremum over nongroup positive cyclic elements. -/\nnoncomputable def WangConjecture326.nongroupSup (S : Type*) [AddCommSemigroup S] : ℕ∞ :=\n  ⨆ (a : S) (_ : ¬ WangConjecture326.CyclicIsGroup a),\n    WangConjecture326.relativeD ((WangConjecture326.greenCon S).toQuotient a)\n\n/-- The complete universal implication of arXiv:2509.18724v1 Conjecture 3.26. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) [AddCommSemigroup S], WangConjecture326.Periodic S →\n    ∀ (R : Type) [CommRing R],\n      WangConjecture326.algebraicD S R < ⊤ → WangConjecture326.nongroupSup S < ⊤\n",
+    "state": "preparing",
+    "target_digest": "2d00c4f1b83835e8660bdd40027e113b68129fea197c3483b89337fbdc246d1f"
+  },
+  "target_id": "proposition"
+}
