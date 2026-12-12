@@ -24,6 +24,30 @@
           "value": "定理 3.25 假设指定的 Green 商元素的相对达文波特常数一致有界。猜想 3.26 问代数达文波特常数有限是否足以推出这个一致上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive cyclic generation starts at the first multiple. Length zero leaves the algebraic supremum unchanged. The empty subsequence sums only to an existing identity. An empty filtered supremum gives zero.",
+        "correspondence": {
+          "conclusion": "The relative Davenport constants of the Green quotient images of original elements generating nongroup positive cyclic subsemigroups have a common finite bound.",
+          "correspondence": "The Lean implication binds these carriers and structures, then compares the extended natural length suprema with top. Quotient images and group membership are evaluated at their respective source objects.",
+          "definitions": "Section Two supplies positive cyclic generation, the cyclic idempotent, Green’s congruence, ordinary convolution and relative irreducibility. Theorem Three dot One supplies the canonical image notation.",
+          "hypotheses": "The semigroup is commutative and periodic and the coefficient ring is commutative with identity. The algebraic Davenport constant for this pair is finite.",
+          "reviewer": "site-review-bKiag0tRRn3cSDTSREnqOn6UJ8OjxQIZ3xXznMiPcNE",
+          "scope": "This is Wang’s complete Conjecture Three dot Twenty Six. Conjecture Five dot Three is separately stated on page twenty-seven and asks for an equality under finite-semigroup and field hypotheses.",
+          "source_statement": "Guoqing Wang’s arXiv first version, Section Three, Conjecture Three dot Twenty Six, printed page twenty-three, states the full implication from algebraic finiteness to a uniform relative bound."
+        },
+        "dependencies": "The frozen target imports four Mathlib modules and defines the relevant predicates and suprema. A separate solution imports the registered Trureturing refutation at the fixed full commit.",
+        "domains": "Both Lean carriers live in Type zero. AddCommSemigroup permits infinite and nonunital semigroups, while CommRing requires identity and allows the trivial coefficient ring.",
+        "evidence": {
+          "audit_sha256": "d81bf635d20a39a6bae64f168db4729431d226c1f25ce9ca8377cf590620f00e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29561ab95f1809495dc1eee80f6870d4f1b1d6776f3068e1f475d611e3761777"
+        },
+        "nonvacuity": "The antecedent holds in the cited infinite periodic model over the rationals. Its level-one generators give an unbounded family of relative lengths in the same quotient.",
+        "preparer": "site-publication-2b48c8913678bc5c572ffe37cd74f661b666fcaa",
+        "reviewer": "site-review-bKiag0tRRn3cSDTSREnqOn6UJ8OjxQIZ3xXznMiPcNE",
+        "source_sha256": "a643b719c03e2bf23649055414e846b94f0d1a29c0869215e701cee1d35e2fc8",
+        "target_digest": "2d00c4f1b83835e8660bdd40027e113b68129fea197c3483b89337fbdc246d1f"
+      },
       "source": {
         "authors": [
           "Guoqing Wang"
@@ -34,7 +58,7 @@
         "revision": "2b48c8913678bc5c572ffe37cd74f661b666fcaa",
         "sha256": "a643b719c03e2bf23649055414e846b94f0d1a29c0869215e701cee1d35e2fc8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d00c4f1b83835e8660bdd40027e113b68129fea197c3483b89337fbdc246d1f"
     }
   }
