@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source permits infinite semigroups and semigroups without an identity. Lean uses small carriers for both types and allows the empty semigroup.",
+      "clause": "domains",
+      "conclusion": "Every pair satisfying the hypotheses is asserted to have a finite supremum of the specified quotient constants.",
+      "definitions": "AddCommSemigroup gives associative commutative addition, and CommRing supplies a multiplicative identity for the coefficient ring.",
+      "dependencies": "The target uses Mathlib classes for the structures and defines its own source-specific periodicity and arithmetic predicates.",
+      "hypotheses": "Periodicity is imposed separately on the semigroup. The algebraic constant is assumed finite for the chosen semigroup and ring.",
+      "nonvacuity": "The fixed upstream monoid over the rational numbers witnesses the allowed infinite-carrier case and satisfies the antecedent.",
+      "quantifiers": "The proposition ranges over both carriers and their structures, taking each commutative periodic semigroup and each commutative ring with identity.",
+      "scope_and_credit": "This is the domain of Guoqing Wang’s Conjecture 3.26 at printed page 23 of the September 2025 first version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An idempotent singleton is a group with its own identity. Positive generation also applies in the absence of a global identity.",
+      "clause": "positive-cyclic-and-group",
+      "conclusion": "The conclusion indexes its supremum precisely by generators whose positive cyclic subsemigroup fails the internal group criterion.",
+      "definitions": "The closure of the singleton under addition is the set of positive multiples. Associativity and commutativity make the stated identity and inverse laws two-sided.",
+      "dependencies": "Positive generation uses Mathlib’s additive subsemigroup closure. Section Two defines periodicity and Theorem 3.1 identifies the group case.",
+      "hypotheses": "Only the individual positive cyclic subsemigroups are assumed finite. The group criterion is tested on the generating element in the original carrier.",
+      "nonvacuity": "The fixed infinite model has finite positive cyclic subsemigroups and has level-one elements whose cyclic subsemigroups fail the group criterion.",
+      "quantifiers": "Periodicity holds for every element. The group test asks for one internal identity and an internal inverse for each member.",
+      "scope_and_credit": "The grouping test is Wang’s condition on the original generator in Conjecture 3.26 together with the definitions on pages four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an idempotent generator the selected value equals the generator. The choice fallback has no effect under periodicity.",
+      "clause": "cyclic-idempotent",
+      "conclusion": "The selected idempotent is the basis index in the subtracted term of each algebraic factor.",
+      "definitions": "The predicate requires membership in the singleton closure and equality of the doubled element to itself. The selected witness is independent of the coefficient.",
+      "dependencies": "The existence and uniqueness used here are those of finite cyclic semigroups on pages four and five. Definition Two dot One uses this same idempotent.",
+      "hypotheses": "The cyclic closure is nonempty and finite by periodicity, which gives the idempotent of that finite monogenic semigroup.",
+      "nonvacuity": "Each generator in the fixed model has the required idempotent, including its level-one terms whose double is idempotent.",
+      "quantifiers": "Each term has its own idempotent determined by that term’s positive cyclic subsemigroup.",
+      "scope_and_credit": "Guoqing Wang gives this definition before stating the conjecture. The upstream Lean files use the same choice predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A fold starting at the first factor handles positive lengths without an algebra identity. Using zero for the empty product leaves the length supremum unchanged.",
+      "clause": "ordinary-algebra-and-finite-lengths",
+      "conclusion": "The extended natural supremum of qualifying lengths is finite exactly when those finite lengths have a uniform natural bound.",
+      "definitions": "The ordinary convolution algebra has a basis indexed by all semigroup elements. A factor subtracts the coefficient times the basis vector of the cyclic idempotent.",
+      "dependencies": "The definition depends on Mathlib’s ordinary AddMonoidAlgebra and the chosen cyclic idempotent. The antecedent uses the order on extended natural numbers.",
+      "hypotheses": "The factors take their terms in the semigroup and coefficients in the chosen commutative ring. Only occupied list positions require nonzero coefficients.",
+      "nonvacuity": "The fixed rational witness uses the allowed tuple with every coefficient one to exclude every length of at least two.",
+      "quantifiers": "A qualifying length has some list of terms for which every independently chosen nonzero coefficient tuple gives a nonzero product.",
+      "scope_and_credit": "The ordinary algebra and its nonvanishing predicate are from Wang’s Section Two, Definition Two dot One on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Including the generator in the ideal matters for semigroups without an identity. Equal ideals are allowed for distinct generators.",
+      "clause": "green-quotient",
+      "conclusion": "The source’s evaluation point is the canonical image of the original generator under the quotient of that congruence.",
+      "definitions": "A principal ideal consists of its generator and all sums of that generator with a semigroup element. Equality of these ideals defines Green’s congruence.",
+      "dependencies": "The target builds the Mathlib additive congruence from that equality relation and uses its canonical quotient map in the conclusion.",
+      "hypotheses": "The commutative semigroup law makes translation respect equality of the principal ideals, which yields an additive congruence.",
+      "nonvacuity": "In the fixed counterexample the ideals distinguish both coordinates, and injectivity of the actual quotient map is proved upstream.",
+      "quantifiers": "The relation compares the principal ideals of each pair of elements of the original semigroup.",
+      "scope_and_credit": "The ideals and relation are Wang’s definitions on page five. Theorem 3.1 on page ten explains the notation for the image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sublist can sum exactly to an actual two-sided identity. At that identity it rules out positive-length irreducible lists, yielding zero.",
+      "clause": "relative-irreducibility",
+      "conclusion": "The relative constant is the supremum of the lengths of the lists satisfying these two conditions for the given sum.",
+      "definitions": "For a nonempty list a fold computes the sum. Choosing positions in a list covers every subsequence of the source’s unordered sequence with repetitions.",
+      "dependencies": "The comparison uses the additive quotient and Mathlib’s List.Sublist. Commutativity makes the choice of listing of each multiset immaterial.",
+      "hypotheses": "The list must sum to the prescribed quotient element and no sublist of strictly smaller length may sum to that element.",
+      "nonvacuity": "The upstream example has irreducible lists of arbitrarily large finite lengths at its family of designated quotient images.",
+      "quantifiers": "At each prescribed sum, all finite lists are eligible and every proper sublist is tested for having the same sum.",
+      "scope_and_credit": "Wang gives the same-sum proper-subsequence criterion and Definition D of the relative constant on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty index set gives the bottom extended natural. Individual finite relative constants alone can have an infinite supremum.",
+      "clause": "uniform-implication",
+      "conclusion": "The strict comparison with top expresses finite uniform boundedness, in the same direction as the conjecture’s implication.",
+      "definitions": "The inner relative constant is taken at the canonical Green quotient image. The outer extended-natural supremum is taken over the original nongroup generators.",
+      "dependencies": "The consequent combines the previously defined cyclic group test, additive quotient and relative constant. The target imports Mathlib only.",
+      "hypotheses": "Algebraic finiteness is the premise of the implication. The uniform relative bound is its consequent and periodicity is assumed throughout.",
+      "nonvacuity": "The registered refutation uses one infinite commutative periodic monoid over the rationals. Its algebraic bound is finite and its filtered supremum is top.",
+      "quantifiers": "After fixing an eligible semigroup and ring, the consequent is a single bound uniform over every generator selected by the cyclic test.",
+      "scope_and_credit": "This is the complete conjecture on page 23. Theorem 3.25 assumes the uniform bound. The registered Trureturing result gives the later disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29561ab95f1809495dc1eee80f6870d4f1b1d6776f3068e1f475d611e3761777",
+  "repository": "lean4human/L4H-20261209-075738-F845-WangConjecture326RelativeDavenportBound",
+  "reviewer_operation": "site-review-bKiag0tRRn3cSDTSREnqOn6UJ8OjxQIZ3xXznMiPcNE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Wang’s first arXiv version states the full implication on printed page 23. The clauses below cover the complete domains, periodicity, positive cyclic group test, idempotent and ordinary convolution, coefficient quantification and finiteness, Green quotient, and relative irreducibility with one common finite bound. Both decoded translations express the same implication. Theorem 3.25 assumes the uniform relative bound and Remark 3.27 is phrased as a conditional consequence. Conjecture 5.3 is an independent finite-semigroup equality. The pinned later formal result proves the negation of the whole registered implication.",
+  "source_digest": "a643b719c03e2bf23649055414e846b94f0d1a29c0869215e701cee1d35e2fc8",
+  "target_id": "proposition"
+}
