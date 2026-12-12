@@ -16,12 +16,12 @@
         "en": {
           "statement": "Let $S$ be a commutative periodic semigroup and $R$ a commutative ring with identity. Write $\\bar a$ for the image of $a$ in the quotient $S/\\mathcal H$ by Green’s congruence. Does the following implication hold?\n\n$$\nd(S,R)<\\infty \\quad\\Longrightarrow\\quad \\sup\\bigl\\{D_{\\bar a}(S/\\mathcal H) : a\\in S,\\ \\langle a\\rangle\\text{ is not a group}\\bigr\\}<\\infty.\n$$",
           "title": "Wang’s Conjecture 3.26 on bounded relative Davenport constants in periodic semigroups",
-          "value": "The uniform bound on relative Davenport constants is a hypothesis in Theorem 3.25. Conjecture 3.26 asks whether this bound is forced by finiteness of the algebraic Davenport constant $d(S,R)$."
+          "value": "Theorem 3.25 assumes a uniform bound on the relative Davenport constants at the specified Green quotient elements. Conjecture 3.26 asks whether finiteness of the algebraic Davenport constant forces that bound."
         },
         "zh": {
           "statement": "设 $S$ 为交换周期半群，$R$ 为含幺交换环。记 $\\bar a$ 为 $a$ 在 Green 同余商 $S/\\mathcal H$ 中的像。下列蕴含式是否成立？\n\n$$\nd(S,R)<\\infty \\quad\\Longrightarrow\\quad \\sup\\bigl\\{D_{\\bar a}(S/\\mathcal H) : a\\in S,\\ \\langle a\\rangle\\text{ 不是群}\\bigr\\}<\\infty.\n$$",
           "title": "Wang 关于周期半群的相对达文波特常数一致有界性的猜想 3.26",
-          "value": "相对达文波特常数的一致上界是定理 3.25 的一个假设。猜想 3.26 问代数达文波特常数 $d(S,R)$ 的有限性是否迫使这个上界存在。"
+          "value": "定理 3.25 假设指定的 Green 商元素的相对达文波特常数一致有界。猜想 3.26 问代数达文波特常数有限是否足以推出这个一致上界。"
         }
       },
       "source": {
@@ -31,8 +31,8 @@
         "locator": "arXiv:2509.18724v1, §3, Conjecture 3.26, p. 23. The definitions occur in §2, pp. 4–5 and 7–9. The canonical-image notation is in Theorem 3.1, p. 10.",
         "path": "README.md",
         "prior_credit": "Guoqing Wang posed Conjecture 3.26 in the 2025 preprint. His Theorem 3.25 takes the relative bound as a hypothesis. TrureTuring’s cited Lean theorem refutes the conjecture using one infinite commutative periodic monoid over the rationals.",
-        "revision": "d46710ca38aeb05a1ca906e5944d9553d8a63c9e",
-        "sha256": "98f80663568691798ab385677ca66e08b549d4bca2abdf895e296dd18c10e31b"
+        "revision": "2b48c8913678bc5c572ffe37cd74f661b666fcaa",
+        "sha256": "a643b719c03e2bf23649055414e846b94f0d1a29c0869215e701cee1d35e2fc8"
       },
       "state": "preparing",
       "target_digest": "2d00c4f1b83835e8660bdd40027e113b68129fea197c3483b89337fbdc246d1f"
